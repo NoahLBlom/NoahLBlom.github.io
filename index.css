@@ -30,64 +30,66 @@
 
       }
 
-html { 
-  box-sizing: border-box; 
-  margin: 0; 
-  padding: 0; }
 
-/* Hier komt de nav */
-.nav {
-  font-family: Arial, sans-serif;
-  background: #333;
-  padding: 10 px;
+  body {
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Top-level item */
-.nav ul {
-  list-style: none;
-  display: inline-block;
-  position: relative;
+.navbar {
+  overflow: hidden;             /*altijd verbergen*/
+  background-color: #333;     /*Achtergrond kleur*/
 }
 
-.nav > ul > li {
-  position: relative;       
-  display: inline-block;
-  margin-right: 1 rem;
-}
-
-/* Opmaak top level link */
-.nav a {
-  color: #fff;
+.navbar a {          /*blok met layout van de nav bar*/
+  float: left;
+  font-size: 16px;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
   text-decoration: none;
-  padding: 8 px 12 px;
-  display: inline-block;
 }
 
-/* Submenu */
-.nav ul ul {
-  display: none;             /* Altijd verbergen */
+.dropdown {
+  float: left;
+  overflow: hidden;
+}
+
+.dropdown .dropbtn {
+  font-size: 16px;  
+  border: none;
+  outline: none;
+  color: white;
+  padding: 14px 16px;
+  background-color: inherit;
+  font-family: inherit;
+  margin: 0;
+}
+
+.navbar a:hover, .dropdown:hover .dropbtn {         /*achtergrondkleur van knop als je erop hovert*/
+  background-color:rgb(64, 61, 61);
+}
+
+.dropdown-content {         
+  display: none;
   position: absolute;
-  left: 0;
-  top: 100;                 /* Plek onder bovenstaande */
-  background: #fff;
-  border: 1 px solid #ccc;
-  min-width: 180 px;
-  z-index: 100;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
 }
 
-/* Submenu links */
-.nav ul ul li a {
-  color: #333;
-  padding: 8 px 12 px;
+.dropdown-content a {         /*blokken maken voor het 2e level van dropdown*/
+  float: none;
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
   display: block;
+  text-align: left;
 }
 
-/* Laat de onder niveau alleen zien als de cursor erop staat */
-.nav > ul > li:hover > ul {
-  display: block;
+.dropdown-content a:hover {           /*achtergrondkleur van de menu items*/
+  background-color: #ddd; 
 }
 
-/* Hover states */
-.nav ul ul li a:hover {
-  background: #f2f2f2;
-}
+.dropdown:hover .dropdown-content {
+  display: block; }
